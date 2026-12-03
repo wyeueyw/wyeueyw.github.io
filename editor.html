@@ -178,7 +178,7 @@
               <div class="field wide"><label for="site-description">検索結果の説明文</label><textarea id="site-description" rows="3"></textarea></div>
               <div class="wide line"><h3>SNS・外部リンク</h3><div id="socialLinks"></div><button id="addSocial" type="button">＋ SNS・外部リンクを追加</button></div>
               <div class="wide line"><h3>章タイトル・表示</h3><div id="sectionSettings"></div></div>
-              <div class="wide"><label class="check-row"><input id="mapVisible" type="checkbox">トップの研究マップを表示</label></div>
+              <div class="wide"><label class="check-row"><input id="mapVisible" type="checkbox">トップの画像を表示</label></div>
             </div><div class="actions"><button class="primary" type="submit">プロフィール・連絡先の変更を反映</button><button id="resetSite" type="button">入力を戻す</button></div></fieldset></form>
         </div>
         <div data-editor-view="map" hidden>
@@ -1008,6 +1008,7 @@
     if(pending()&&source!==next&&!confirm('別のHTMLを開くと現在の変更リストは消えます。続けますか？'))return;
     if(source!==next){operations=[];siteDraft=null;mapDraft=null;}
     source=next;sourceHandle=handle;info=nextInfo;observeOptions();pendingOptions=false;
+    document.querySelector('[data-view-button="map"]').hidden=!info.map.length;
     $('entryFields').disabled=false;$('fileName').textContent=file.name+' · '+info.entries.length+'件を読み込みました';
     resetForm();loadSite();loadMap();renderAll();if(!preserveDraft)persist();message('ファイルを読み込みました。既存項目を選んで編集・削除できます。');
   }
@@ -1117,7 +1118,7 @@
     $('openFile').hidden=true;$('saveOriginal').hidden=true;$('publishFile').hidden=false;$('exportFile').classList.remove('primary');$('exportFile').textContent='HTMLを書き出す';
     $('workflow').textContent='編集・削除 → 変更リストに反映 → 保存して公開';
     fetch('/api/page',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('ファイルを読み込めませんでした。');return r.json();}).then(async result=>{
-      await importFile(new File([result.html],'index.html',{type:'text/html'}),null,true);baseHash=result.baseHash;pushPending=!!result.pendingPush;renderQueue();message(pushPending?'前回の変更が未送信です。「pushを再試行」で送信できます。':'既存項目・プロフィール・研究マップを編集できます。「保存して公開」でpushまで行います。');
+      await importFile(new File([result.html],'index.html',{type:'text/html'}),null,true);baseHash=result.baseHash;pushPending=!!result.pendingPush;renderQueue();message(pushPending?'前回の変更が未送信です。「pushを再試行」で送信できます。':'既存項目とプロフィールを編集できます。「保存して公開」でpushまで行います。');
     }).catch(e=>message(e.message,true));
   }else if(/^https?:$/.test(location.protocol)){
     fetch(new URL('./index.html',location.href),{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error();return r.text();}).then(html=>{if(!source)return importFile(new File([html],'index.html',{type:'text/html'}),null,true);}).catch(()=>message('index.html を開くボタンからファイルを選んでください。'));

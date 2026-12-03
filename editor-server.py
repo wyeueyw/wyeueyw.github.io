@@ -107,7 +107,7 @@ class Handler(BaseHTTPRequestHandler):
         return self.headers.get('Host') == f'127.0.0.1:{self.server.server_port}'
 
     def send(self, status, body, content_type='application/json; charset=utf-8'):
-        data = body.encode('utf-8') if isinstance(body, str) else json.dumps(body, ensure_ascii=False).encode('utf-8')
+        data = body if isinstance(body, bytes) else body.encode('utf-8') if isinstance(body, str) else json.dumps(body, ensure_ascii=False).encode('utf-8')
         self.send_response(status)
         self.send_header('Content-Type', content_type)
         self.send_header('Content-Length', str(len(data)))
@@ -137,6 +137,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.send(200, {'editor': 'yu-ohta', 'root': str(ROOT)})
         if path == '/index.html':
             return self.send(200, (ROOT / 'index.html').read_text(encoding='utf-8'), 'text/html; charset=utf-8')
+        if path == '/octopus-research-cutout.png':
+            return self.send(200, (ROOT / 'octopus-research-cutout.png').read_bytes(), 'image/png')
         return self.send(404, {'error': 'Not found.'})
 
     def do_POST(self):
