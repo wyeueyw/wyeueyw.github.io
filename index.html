@@ -35,7 +35,6 @@
 
         /* Reused by the page surface and footer; kept embedded for a single-file page. */
         --texture-grain: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22720%22%20height%3D%22720%22%20viewBox%3D%220%200%20720%20720%22%3E%3Cfilter%20id%3D%22n%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%22.43%20.61%22%20numOctaves%3D%223%22%20seed%3D%2237%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22saturate%22%20values%3D%220%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncA%20type%3D%22linear%22%20slope%3D%22.18%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20opacity%3D%22.55%22%20filter%3D%22url%28%23n%29%22%2F%3E%3C%2Fsvg%3E");
-        --texture-fractures: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201500%203300%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23929987%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20opacity%3D%22.19%22%20stroke-width%3D%22.85%22%20d%3D%22M-90%20575%2097%20536%20170%20499%20231%20490%20283%20458%20345%20443%20388%20411%20436%20397%20473%20368%20530%20350M231%20490%20218%20535%20192%20568%20189%20614M388%20411%20401%20387%20390%20353M1364%2078%201284%20135%201252%20189%201203%20220%201162%20282%201125%20310%201103%20358M1252%20189%201301%20219%201344%20224M1550%201360%201415%201388%201357%201416%201307%201413%201266%201457%201217%201470%201181%201515%201126%201528M1307%201413%201289%201374%201294%201338M-40%202110%2079%202078%20122%202094%20170%202070%20202%202030%20257%202011M170%202070%20185%202115%20173%202156M1468%202742%201409%202730%201355%202702%201324%202714%201283%202699%201236%202721%201165%202714M1324%202714%201312%202764%201279%202805%22%2F%3E%3Cpath%20opacity%3D%22.09%22%20stroke-width%3D%222.3%22%20d%3D%22M-80%20580%20170%20502%20283%20461%20388%20414%20473%20371M1550%201364%201357%201420%201266%201460%201181%201518M1468%202745%201355%202705%201283%202703%201165%202718%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
       }
 
       /* 2. Document defaults and shared layout */
@@ -67,9 +66,9 @@
         z-index: 0;
         pointer-events: none;
         opacity: .7;
-        background-image: var(--texture-grain), var(--texture-fractures);
-        background-size: 720px 720px, 100% 100%;
-        background-repeat: repeat, no-repeat;
+        background-image: var(--texture-grain);
+        background-size: 720px 720px;
+        background-repeat: repeat;
         mix-blend-mode: multiply;
       }
 
@@ -162,28 +161,43 @@
 
       /* 4. Hero and mineral research map */
       .hero {
-        display: grid;
-        grid-template-columns: .9fr 1.1fr;
-        min-height: 650px;
-        border-bottom: 1px solid transparent;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(9px, 1.65vh, 13px);
+        padding-block: clamp(18px, 3vh, 24px);
+        text-align: center;
       }
 
       .hero-copy {
         position: relative;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        padding: 72px 50px 68px 0;
       }
 
-      .hero-copy > * {
-        position: relative;
+      @media (min-width: 601px) and (min-height: 520px) {
+        .hero {
+          min-height: calc(100vh - 78px);
+          min-height: calc(100svh - 78px);
+        }
+
+        .hero .hero-art {
+          /* Reserve room for the header, name, subtitle, and school lines. */
+          max-width: max(280px, calc((100vh - 320px) * 1.85));
+          max-width: max(280px, calc((100svh - 320px) * 1.85));
+        }
+      }
+
+      @media (min-width: 601px) and (max-width: 900px) and (min-height: 520px) {
+        .hero {
+          min-height: calc(100vh - 70px);
+          min-height: calc(100svh - 70px);
+        }
       }
 
       .hero h1 {
-        margin: 36px 0 23px;
+        margin: 0;
         font-family: 'Fraunces', serif;
-        font-size: clamp(56px, 6.5vw, 96px);
+        font-size: clamp(56px, min(6.5vw, 12vh), 86px);
         font-weight: 400;
         line-height: .98;
         letter-spacing: -.045em;
@@ -202,22 +216,18 @@
         border: 0;
       }
 
-      .hero-foot {
-        display: flex;
-        align-items: end;
-        justify-content: space-between;
-        gap: 25px;
-      }
-
       .hero-foot p {
         margin: 0;
         color: var(--soft);
         font-size: 12px;
-        line-height: 1.9;
+        line-height: 1.6;
       }
 
       .hero-art {
         position: relative;
+        width: min(94%, 820px);
+        aspect-ratio: 1448 / 780;
+        margin: 0;
         overflow: hidden;
       }
 
@@ -230,10 +240,22 @@
 
       .hero-art img {
         position: absolute;
-        inset: 0;
+        inset: 0 auto auto 0;
+        display: block;
         width: 100%;
-        height: 100%;
-        object-fit: contain;
+        height: auto;
+        /* Trim only the transparent margin above the original artwork. */
+        transform: translateY(-20%);
+      }
+
+      .hero-subtitle {
+        margin: 0;
+        font-size: clamp(16px, 2.2vw, 24px);
+        line-height: 1.25;
+      }
+
+      .research-group[id] {
+        scroll-margin-top: 28px;
       }
 
       .map-diagram {
@@ -731,22 +753,8 @@
           gap: 17px;
         }
 
-        .hero {
-          grid-template-columns: 1fr;
-          min-height: 0;
-        }
-
-        .hero-copy {
-          min-height: 570px;
-          padding-right: 0;
-        }
-
         .hero h1 {
           font-size: clamp(52px, 9vw, 78px);
-        }
-
-        .hero-art {
-          border-top: 1px solid var(--line);
         }
 
         .research-map .mineral-map {
@@ -828,14 +836,12 @@
           font-size: 10px;
         }
 
-        .hero-copy {
-          min-height: 500px;
-          padding: 45px 0;
+        .hero h1 {
+          font-size: clamp(44px, 11vw, 64px);
         }
 
-        .hero h1 {
-          margin-top: 28px;
-          font-size: clamp(44px, 11vw, 64px);
+        .hero-art {
+          width: 100%;
         }
 
         .research-map {
@@ -912,25 +918,18 @@
       </div>
     </header>
     <main id="top">
-      <!-- Hero: title, location and mineral research map -->
+      <!-- Hero: the two stones represent the two research areas. -->
       <div class="hero wrap">
         <div class="hero-copy">
-          <!-- This empty flex child keeps the title vertically centered. -->
-          <div aria-hidden="true"></div>
-          <div>
-            <h1>Yu Ohta</h1>
-            <h1 class="visually-hidden" lang="ja">太田 宥</h1>
-          </div>
-          <div class="hero-foot">
-            <p class="mono">TOKYO, JAPAN<br>Kaijo High School / N High Research Club</p>
-          </div>
+          <h1>Yu Ohta</h1>
+          <h1 class="visually-hidden" lang="ja">太田 宥</h1>
         </div>
-        <div
-          class="hero-art research-map"
-          role="img"
-          aria-label="Grayscale octopus holding two textured stones"
-        >
-          <img src="octopus-research-cutout.png" alt="Grayscale octopus holding two textured stones" loading="eager" fetchpriority="high">
+        <figure class="hero-art">
+          <img src="octopus-research-cutout.png" width="1448" height="1086" alt="Grayscale octopus holding two textured stones" loading="eager" fetchpriority="high">
+        </figure>
+        <p class="hero-subtitle mono">Mathematics &amp; Machine Learning</p>
+        <div class="hero-foot">
+          <p class="mono">TOKYO, JAPAN<br>Kaijo High School / N High Research Club</p>
         </div>
       </div>
 
@@ -969,7 +968,7 @@
         </div>
         <div class="section-spacer" aria-hidden="true"></div>
         <div class="research-list">
-          <h3 class="research-group">Machine Learning</h3>
+          <h3 class="research-group" id="research-machine-learning">Machine Learning</h3>
 
           <article id="q-rou" class="research-item" data-anchor-highlight>
             <span class="item-dateline mono">2027</span>
@@ -992,7 +991,7 @@
               <span class="status">Proceedings</span>
             </div>
           </article>
-          <h3 class="research-group">Mathematics</h3>
+          <h3 class="research-group" id="research-mathematics">Mathematics</h3>
 
           <article class="research-item" id="entry-leading-jet-determinants-and-weierstrass-weight-ju" data-anchor-highlight="">
             <span class="item-dateline mono">2026</span>
