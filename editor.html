@@ -641,7 +641,7 @@
     return {
       name:text(source,nodes.find(n=>n.tag==='h1'&&inside(n,hero))),
       location:affiliationOnly?'':location, affiliation:affiliationOnly?text(source,affiliationOnly):affiliation.join(' '),
-      profile:inner(source,find(nodes,'profile-bio')).split(/<br\s*\/?>/i).map(P.plain).join('\n'),email:text(source,find(nodes,'email-link')),
+      profile:inner(source,find(nodes,'profile-bio')).replaceAll('<span class="paragraph-gap"></span>','<br>').split(/<br\s*\/?>/i).map(P.plain).join('\n'),email:text(source,find(nodes,'email-link')),
       social:linkList(source,find(nodes,'contact-actions'),nodes),
       schoolCaption:text(source,find(nodes,'school-caption')),schoolName:text(source,find(nodes,'school-name')).replace(/\s*↗$/,''),
       schoolURL:find(nodes,'school-name')?.attrs.href||'',address:text(source,nodes.find(n=>n.tag==='address'&&inside(n,school))),
@@ -694,7 +694,10 @@
     }
     if(s.profile!==before.profile) {
       const bio=find(nodes,'profile-bio');
-      changes.push(replaceInner(bio,'\n            '+s.profile.split(/\r?\n/).map(esc).join('<br>\n            ')+'\n          '));
+      const paragraphs=s.profile.replace(/\r\n/g,'\n').split('\n\n');
+      const html=paragraphs.map(part=>esc(part).replaceAll('\n','<br>\n            '))
+        .join('<br>\n            <span class="paragraph-gap"></span>\n            ');
+      changes.push(replaceInner(bio,'\n            '+html+'\n          '));
     }
     changeText(find(nodes,'email-link'),s.email,before.email);
     changeText(find(nodes,'school-caption'),s.schoolCaption,before.schoolCaption);
