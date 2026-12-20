@@ -109,10 +109,6 @@
         flex-direction: column;
       }
 
-      .masthead > .site-head {
-        order: -1;
-      }
-
       .site-head {
         display: block;
         width: 100%;
@@ -901,17 +897,18 @@
         }
       }
 
-      /* On phones the illustration and its text are the entire opening screen.
-         Keep the navigation in the page, directly below the opening. */
+      /* Keep the original header, then fill the remaining phone viewport
+         with the artwork and its text before the profile begins. */
       @media (max-width: 600px),
         (hover: none) and (pointer: coarse) and (max-width: 1000px) and (max-height: 520px) {
-        .masthead > .site-head {
-          order: 0;
+        .masthead {
+          min-height: 100vh;
+          min-height: 100dvh;
         }
 
         .hero {
-          min-height: 100vh;
-          min-height: 100dvh;
+          flex: 1 0 auto;
+          min-height: 0;
           gap: clamp(8px, 2svh, 16px);
           padding-block: clamp(12px, 4svh, 32px);
         }
@@ -931,7 +928,7 @@
         }
 
         .hero .hero-art {
-          max-width: max(160px, calc((100svh - 225px) * 1.85));
+          max-width: max(128px, calc((100svh - 265px) * 1.85));
         }
       }
 
@@ -951,21 +948,6 @@
   </head>
   <body>
     <header class="masthead" id="top">
-      <!-- Hero: the two stones represent the two research areas. -->
-      <div class="hero wrap">
-        <div class="hero-copy">
-          <h1>Yu Ohta</h1>
-          <h1 class="visually-hidden" lang="ja">太田 宥</h1>
-        </div>
-        <figure class="hero-art">
-          <img src="octopus-research-cutout.png" width="1448" height="1086" alt="Grayscale octopus holding two textured stones" loading="eager" fetchpriority="high">
-        </figure>
-        <p class="hero-subtitle mono">Mathematics &amp; Machine Learning</p>
-        <div class="hero-foot">
-          <p class="mono">TOKYO, JAPAN<br>Kaijo High School / N High Research Club</p>
-        </div>
-      </div>
-
       <!-- Primary navigation -->
       <div class="site-head">
         <div class="wrap header-inner">
@@ -981,6 +963,22 @@
           </div>
         </div>
       </div>
+
+      <!-- Hero: the two stones represent the two research areas. -->
+      <div class="hero wrap">
+        <div class="hero-copy">
+          <h1>Yu Ohta</h1>
+          <h1 class="visually-hidden" lang="ja">太田 宥</h1>
+        </div>
+        <figure class="hero-art">
+          <img src="octopus-research-cutout.png" width="1448" height="1086" alt="Grayscale octopus holding two textured stones" loading="eager" fetchpriority="high">
+        </figure>
+        <p class="hero-subtitle mono">Mathematics &amp; Machine Learning</p>
+        <div class="hero-foot">
+          <p class="mono">TOKYO, JAPAN<br>Kaijo High School / N High Research Club</p>
+        </div>
+      </div>
+
     </header>
     <main>
       <!-- Profile -->
