@@ -104,6 +104,15 @@
       }
 
       /* 3. Header and navigation */
+      .masthead {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .masthead > .site-head {
+        order: -1;
+      }
+
       .site-head {
         display: block;
         width: 100%;
@@ -892,6 +901,40 @@
         }
       }
 
+      /* On phones the illustration and its text are the entire opening screen.
+         Keep the navigation in the page, directly below the opening. */
+      @media (max-width: 600px),
+        (hover: none) and (pointer: coarse) and (max-width: 1000px) and (max-height: 520px) {
+        .masthead > .site-head {
+          order: 0;
+        }
+
+        .hero {
+          min-height: 100vh;
+          min-height: 100dvh;
+          gap: clamp(8px, 2svh, 16px);
+          padding-block: clamp(12px, 4svh, 32px);
+        }
+
+        .hero .hero-art {
+          max-width: max(190px, calc((100svh - 170px) * 1.85));
+        }
+      }
+
+      @media (hover: none) and (pointer: coarse) and (max-width: 1000px) and (max-height: 520px) {
+        .hero h1 {
+          font-size: clamp(28px, 9svh, 48px);
+        }
+
+        .hero-subtitle {
+          font-size: clamp(13px, 4svh, 18px);
+        }
+
+        .hero .hero-art {
+          max-width: max(160px, calc((100svh - 225px) * 1.85));
+        }
+      }
+
       /* 11. Respect the visitor's motion preference. */
       @media (prefers-reduced-motion: reduce) {
         html {
@@ -907,22 +950,7 @@
     </style>
   </head>
   <body>
-    <!-- Header and primary navigation -->
-    <header class="site-head">
-      <div class="wrap header-inner">
-        <a class="brand" href="#top" aria-label="Yu Ohta home"><span>Yu Ohta</span></a>
-        <div class="head-right">
-          <nav class="site-nav mono" aria-label="Main navigation">
-            <a href="#profile">PROFILE</a>
-            <a href="#research">RESEARCH</a>
-            <a href="#activity">ACTIVITY</a>
-            <a href="#media">MEDIA</a>
-            <a href="#contact">CONTACT</a>
-          </nav>
-        </div>
-      </div>
-    </header>
-    <main id="top">
+    <header class="masthead" id="top">
       <!-- Hero: the two stones represent the two research areas. -->
       <div class="hero wrap">
         <div class="hero-copy">
@@ -938,6 +966,23 @@
         </div>
       </div>
 
+      <!-- Primary navigation -->
+      <div class="site-head">
+        <div class="wrap header-inner">
+          <a class="brand" href="#top" aria-label="Yu Ohta home"><span>Yu Ohta</span></a>
+          <div class="head-right">
+            <nav class="site-nav mono" aria-label="Main navigation">
+              <a href="#profile">PROFILE</a>
+              <a href="#research">RESEARCH</a>
+              <a href="#activity">ACTIVITY</a>
+              <a href="#media">MEDIA</a>
+              <a href="#contact">CONTACT</a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main>
       <!-- Profile -->
 
       <section id="profile" class="wrap compact-section" aria-labelledby="profile-title">
